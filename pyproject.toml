@@ -1,0 +1,35 @@
+[project]
+name = "flow-spotifast"
+version = "0.1.0"
+description = "Flow Launcher plugin that controls Spotifast through its official CLI"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "flowlauncher",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "click",
+    "babel",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+src = ["."]
+extend-exclude = ["lib", "build", "publication"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

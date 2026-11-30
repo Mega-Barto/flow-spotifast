@@ -1,0 +1,5 @@
+click
+babel
+python-dotenv
+pytest
+ruff>=0.17.6

@@ -1,0 +1,23 @@
+# folder
+.git/*
+.github/*
+.vscode/*
+.history/*
+*/__pycache__/*
+build/*
+publication/*
+tests/*
+.venv/*
+.pytest_cache/*
+.cache/*
+
+# file
+.gitignore
+.gitattributes
+.buildignore
+plan
+pyproject.toml
+uv.lock
+requirements-dev.txt
+test.py
+.env

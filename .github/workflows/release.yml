@@ -1,0 +1,62 @@
+name: Build and Publish
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-publish:
+    name: Build and Publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify tag matches plugin version
+        run: |
+          TAG="${{ github.ref_name }}"
+          VERSION=$(python -c "from plugin.settings import __version__; print(__version__)")
+          if [ "$TAG" != "v${VERSION}" ]; then
+            echo "Git tag ${TAG} must match plugin.settings.__version__ (${VERSION}), expected v${VERSION}."
+            exit 1
+          fi
+
+      - name: Set up Environment
+        run: |
+          python -m pip install --upgrade pip
+          python commands.py setup-env
+
+      - name: Run unit tests
+        run: python -m pytest
+
+      - name: Install Dependencies to Local
+        run: python commands.py setup-env-to-lib
+
+      - name: Compile all languages
+        run: python commands.py compile
+
+      - name: Update 'plugin.json' information
+        run: python commands.py gen-plugin-info
+
+      - name: Remove Python file artifacts
+        run: python commands.py clean-pyc
+
+      - name: Pack plugin to a zip file
+        run: python commands.py build
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/*.zip
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true

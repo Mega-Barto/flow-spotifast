@@ -1,0 +1,4 @@
+[
+  {"id": "phone", "name": "Phone", "kind": "speaker", "active": false},
+  {"id": "pc", "name": "This computer", "kind": "computer", "active": true}
+]

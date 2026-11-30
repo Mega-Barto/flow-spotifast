@@ -1,3 +1,16 @@
 # vscode
 .history/
 .vscode/
+
+# build
+lib/
+build/
+
+# python cache
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.venv/
+
+# local caches
+.cache/
