@@ -46,7 +46,9 @@ def test_dashboard_reads_now_playing_and_offers_actions(monkeypatch, tmp_path):
         assert argv[1:] == ["now-playing", "--raw"]
         return Result(stdout=RAW)
 
-    results = handle_query("", RuntimeConfig(now_playing_cache_ms=0), client=_client(runner))
+    results = handle_query(
+        "", RuntimeConfig(now_playing_cache_ms=0), client=_client(runner)
+    )
     assert "Karma Police" in results[0]["Title"]
     titles = [item["Title"] for item in results]
     assert "Play / Pause" in titles
@@ -65,12 +67,18 @@ def test_dashboard_offers_open_when_spotifast_is_closed():
 
 
 def test_search_result_points_at_play_search():
-    results = handle_query("search Radiohead", RuntimeConfig(), client=_client(lambda *a, **k: Result()))
+    results = handle_query(
+        "search Radiohead", RuntimeConfig(), client=_client(lambda *a, **k: Result())
+    )
     assert results[0]["JsonRPCAction"]["parameters"][:2] == ["play-search", "Radiohead"]
 
 
 def test_search_can_be_disabled():
-    results = handle_query("artist Radiohead", RuntimeConfig(play_search_enabled=False), client=_client(lambda *a, **k: Result()))
+    results = handle_query(
+        "artist Radiohead",
+        RuntimeConfig(play_search_enabled=False),
+        client=_client(lambda *a, **k: Result()),
+    )
     assert "disabled" in results[0]["SubTitle"]
 
 
@@ -81,7 +89,18 @@ def test_devices_retry_when_the_first_list_is_empty():
         calls["n"] += 1
         if calls["n"] == 1:
             return Result(stdout="[]")
-        return Result(stdout=json.dumps([{"id": "pc", "name": "This computer", "kind": "computer", "active": True}]))
+        return Result(
+            stdout=json.dumps(
+                [
+                    {
+                        "id": "pc",
+                        "name": "This computer",
+                        "kind": "computer",
+                        "active": True,
+                    }
+                ]
+            )
+        )
 
     results = handle_query("devices", RuntimeConfig(), client=_client(runner))
     assert calls["n"] == 2

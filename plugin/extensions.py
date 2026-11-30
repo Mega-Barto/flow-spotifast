@@ -12,5 +12,6 @@ try:
     )
     _l = translation.gettext
 except OSError:
+
     def _l(message: str) -> str:
         return message

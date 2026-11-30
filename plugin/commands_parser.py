@@ -32,7 +32,9 @@ def _seconds(token: str) -> int:
     try:
         value = int(token)
     except ValueError as exc:
-        raise InvalidArgument("Seek position must be a whole number of seconds.") from exc
+        raise InvalidArgument(
+            "Seek position must be a whole number of seconds."
+        ) from exc
     if value < -86400 or value > 86400:
         raise InvalidArgument("Seek position is out of range.")
     return value
@@ -87,7 +89,9 @@ def parse_query(raw: str, volume_step: int = 5) -> Intent:
         return Intent(kind="action", argv=["repeat", mode], query=f"Repeat {mode}")
     if command == "volume":
         if not rest:
-            raise InvalidArgument("Usage: sf volume <0-100>, sf volume up, or sf volume down.")
+            raise InvalidArgument(
+                "Usage: sf volume <0-100>, sf volume up, or sf volume down."
+            )
         head = rest[0].lower()
         if head in {"up", "+"}:
             return Intent(
@@ -102,13 +106,17 @@ def parse_query(raw: str, volume_step: int = 5) -> Intent:
                 query=f"Volume down {volume_step}",
             )
         value = _volume(head)
-        return Intent(kind="action", argv=["volume", str(value)], query=f"Volume {value}")
+        return Intent(
+            kind="action", argv=["volume", str(value)], query=f"Volume {value}"
+        )
     if command == "seek":
         if not rest:
             raise InvalidArgument("Usage: sf seek <seconds> or sf seek -<seconds>.")
         value = _seconds(rest[0])
         if value < 0:
-            return Intent(kind="action", argv=["seek", "--", str(value)], query=f"Seek {value}s")
+            return Intent(
+                kind="action", argv=["seek", "--", str(value)], query=f"Seek {value}s"
+            )
         return Intent(kind="action", argv=["seek", str(value)], query=f"Seek +{value}s")
     if command in {"seek-to", "seekto"}:
         if not rest:
@@ -116,7 +124,9 @@ def parse_query(raw: str, volume_step: int = 5) -> Intent:
         value = _seconds(rest[0])
         if value < 0:
             raise InvalidArgument("seek-to needs a position of 0 seconds or more.")
-        return Intent(kind="action", argv=["seek-to", str(value)], query=f"Seek to {value}s")
+        return Intent(
+            kind="action", argv=["seek-to", str(value)], query=f"Seek to {value}s"
+        )
     if command == "device":
         if not rest:
             return Intent(kind="devices")
@@ -138,7 +148,9 @@ def parse_query(raw: str, volume_step: int = 5) -> Intent:
     if command in {"uri", "play-uri"}:
         if not rest or not is_spotify_link(rest[0]):
             raise InvalidArgument("Usage: sf uri <spotify-uri-or-url>.")
-        return Intent(kind="uri", argv=["play-uri", rest[0]], link=rest[0], query=rest[0])
+        return Intent(
+            kind="uri", argv=["play-uri", rest[0]], link=rest[0], query=rest[0]
+        )
 
     return Intent(
         kind="help",

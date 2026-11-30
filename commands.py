@@ -169,8 +169,7 @@ def build():
 
 
 @click.group()
-def env():
-    ...
+def env(): ...
 
 
 @env.command()

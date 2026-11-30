@@ -16,7 +16,9 @@ class Result:
 
 
 def test_not_running_detection():
-    assert is_not_running(1, "Spotifast is not running or does not support remote control: no")
+    assert is_not_running(
+        1, "Spotifast is not running or does not support remote control: no"
+    )
     assert not is_not_running(0, "not running")
     assert not is_not_running(1, "bad argument")
 
@@ -58,7 +60,10 @@ def test_auto_start_retries_the_original_command_once():
         calls.append(argv[1:])
         if argv[1:] == ["play"]:
             if calls.count(["play"]) == 1:
-                return Result(1, stderr="Spotifast is not running or does not support remote control: down")
+                return Result(
+                    1,
+                    stderr="Spotifast is not running or does not support remote control: down",
+                )
             return Result(0)
         if argv[1:] == ["show"]:
             return Result(0)
@@ -68,7 +73,9 @@ def test_auto_start_retries_the_original_command_once():
         launched.append((argv, kwargs["shell"]))
         return object()
 
-    client = SpotifastClient("C:/Apps/spotifast.exe", runner=runner, popen=popen, sleeper=lambda _s: None)
+    client = SpotifastClient(
+        "C:/Apps/spotifast.exe", runner=runner, popen=popen, sleeper=lambda _s: None
+    )
     client.run_with_retry(["play"], link="spotify:track:abc")
     assert launched == [(["C:/Apps/spotifast.exe", "spotify:track:abc"], False)]
     assert calls == [["play"], ["show"], ["play"]]

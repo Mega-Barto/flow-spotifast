@@ -35,9 +35,11 @@ def is_not_running(returncode: int, stderr: str) -> bool:
 
 def is_spotify_link(value: str) -> bool:
     text = (value or "").strip()
-    return text.startswith("spotify:") or text.startswith(
-        "https://open.spotify.com/"
-    ) or text.startswith("http://open.spotify.com/")
+    return (
+        text.startswith("spotify:")
+        or text.startswith("https://open.spotify.com/")
+        or text.startswith("http://open.spotify.com/")
+    )
 
 
 class SpotifastClient:
@@ -101,14 +103,18 @@ class SpotifastClient:
             if is_not_running(result.returncode, stderr):
                 raise NotRunning(stderr.strip() or "Spotifast is not running.")
             detail = stderr.strip() or (result.stdout or "").strip()
-            raise CommandFailed(detail or f"Spotifast exited with code {result.returncode}.")
+            raise CommandFailed(
+                detail or f"Spotifast exited with code {result.returncode}."
+            )
         return result
 
     def ensure_running(self, link: str | None = None) -> None:
         argv = [self.executable]
         if link:
             if not is_spotify_link(link):
-                raise CommandFailed("Refusing to open a link that is not a Spotify URI.")
+                raise CommandFailed(
+                    "Refusing to open a link that is not a Spotify URI."
+                )
             argv.append(link)
 
         flags = 0
@@ -145,7 +151,9 @@ class SpotifastClient:
                 # rejected the request for another reason.
                 return
 
-    def run_with_retry(self, args: list[str], link: str | None = None, allow_start: bool = True):
+    def run_with_retry(
+        self, args: list[str], link: str | None = None, allow_start: bool = True
+    ):
         try:
             return self.run_control(args)
         except NotRunning:

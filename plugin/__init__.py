@@ -5,7 +5,6 @@ Plugin
 Introduce the plugin.
 """
 
-
 from plugin.settings import (
     ICON_PATH,
     PLUGIN_ACTION_KEYWORD,

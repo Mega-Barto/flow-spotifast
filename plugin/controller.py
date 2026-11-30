@@ -45,7 +45,13 @@ def dashboard(client: SpotifastClient, config: RuntimeConfig) -> list[dict]:
         snapshot = load_now_playing(client, config, allow_start=False)
         results.append(now_playing_result(snapshot))
         if snapshot.is_active:
-            results.append({"Title": status_line(snapshot), "SubTitle": snapshot.device or "Spotifast", "IcoPath": "assets/favicon.ico"})
+            results.append(
+                {
+                    "Title": status_line(snapshot),
+                    "SubTitle": snapshot.device or "Spotifast",
+                    "IcoPath": "assets/favicon.ico",
+                }
+            )
     except NotRunning as exc:
         results.extend(error_result(str(exc), can_open=True))
     except SpotifastError as exc:
@@ -70,7 +76,9 @@ def list_devices(client: SpotifastClient, config: RuntimeConfig) -> list[dict]:
     return device_results(devices)
 
 
-def handle_query(query: str, config: RuntimeConfig, client: SpotifastClient | None = None) -> list[dict]:
+def handle_query(
+    query: str, config: RuntimeConfig, client: SpotifastClient | None = None
+) -> list[dict]:
     try:
         intent = parse_query(query, volume_step=config.volume_step_percent)
     except InvalidArgument as exc:
@@ -91,16 +99,31 @@ def handle_query(query: str, config: RuntimeConfig, client: SpotifastClient | No
             return dashboard(active, config)
         if intent.kind == "now":
             snapshot = load_now_playing(active, config, allow_start=True)
-            return [now_playing_result(snapshot), {"Title": status_line(snapshot), "SubTitle": "sf now", "IcoPath": "assets/favicon.ico"}]
+            return [
+                now_playing_result(snapshot),
+                {
+                    "Title": status_line(snapshot),
+                    "SubTitle": "sf now",
+                    "IcoPath": "assets/favicon.ico",
+                },
+            ]
         if intent.kind == "devices":
             return list_devices(active, config)
         if intent.kind == "open":
-            return [action_result("Open Spotifast", "Start Spotifast if it is closed", ["__open__"])]
+            return [
+                action_result(
+                    "Open Spotifast", "Start Spotifast if it is closed", ["__open__"]
+                )
+            ]
         if intent.kind in {"action", "search", "uri", "transfer"}:
             subtitle = "Press Enter to run"
             if config.auto_start_when_not_running:
                 subtitle = "Press Enter to run. Spotifast starts automatically if it is closed."
-            return [action_result(intent.query or "Run", subtitle, intent.argv, link=intent.link)]
+            return [
+                action_result(
+                    intent.query or "Run", subtitle, intent.argv, link=intent.link
+                )
+            ]
     except ParseError as exc:
         return error_result(str(exc))
     except SpotifastError as exc:
@@ -109,7 +132,12 @@ def handle_query(query: str, config: RuntimeConfig, client: SpotifastClient | No
     return help_results()
 
 
-def execute(argv: list[str], config: RuntimeConfig, link: str = "", client: SpotifastClient | None = None) -> None:
+def execute(
+    argv: list[str],
+    config: RuntimeConfig,
+    link: str = "",
+    client: SpotifastClient | None = None,
+) -> None:
     active = client or _client(config)
     if argv == ["__open__"]:
         active.ensure_running(link or None)

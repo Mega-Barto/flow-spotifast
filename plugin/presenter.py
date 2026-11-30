@@ -5,7 +5,14 @@ from plugin.models import Device, NowPlaying
 from plugin.settings import ICON_PATH
 
 
-def _result(title: str, subtitle: str, method: str = "", parameters: list | None = None, icon: str = "", context: dict | None = None) -> dict:
+def _result(
+    title: str,
+    subtitle: str,
+    method: str = "",
+    parameters: list | None = None,
+    icon: str = "",
+    context: dict | None = None,
+) -> dict:
     item = {
         "Title": title,
         "SubTitle": subtitle,
@@ -52,7 +59,9 @@ def now_playing_result(snapshot: NowPlaying) -> dict:
 
 
 def status_line(snapshot: NowPlaying) -> str:
-    liked = {"yes": _l("liked"), "no": _l("not liked")}.get(snapshot.saved, _l("like status unknown"))
+    liked = {"yes": _l("liked"), "no": _l("not liked")}.get(
+        snapshot.saved, _l("like status unknown")
+    )
     shuffle = snapshot.shuffle or "?"
     repeat = snapshot.repeat or "?"
     return _l("Volume {volume} · shuffle {shuffle} · repeat {repeat} · {liked}").format(
@@ -68,8 +77,16 @@ def dashboard_actions(step: int) -> list[dict]:
         action_result(_l("Play / Pause"), _l("Toggle playback"), ["play-pause"]),
         action_result(_l("Next"), _l("Skip to the next track"), ["next"]),
         action_result(_l("Previous"), _l("Return to the previous track"), ["previous"]),
-        action_result(_l("Volume up"), _l("Increase volume by {step}").format(step=step), ["volume-up", str(step)]),
-        action_result(_l("Volume down"), _l("Decrease volume by {step}").format(step=step), ["volume-down", str(step)]),
+        action_result(
+            _l("Volume up"),
+            _l("Increase volume by {step}").format(step=step),
+            ["volume-up", str(step)],
+        ),
+        action_result(
+            _l("Volume down"),
+            _l("Decrease volume by {step}").format(step=step),
+            ["volume-down", str(step)],
+        ),
         action_result(_l("Shuffle"), _l("Toggle shuffle"), ["shuffle"]),
         action_result(_l("Repeat"), _l("Toggle repeat"), ["repeat"]),
         action_result(_l("Like"), _l("Save or remove the current track"), ["like"]),
@@ -79,7 +96,9 @@ def dashboard_actions(step: int) -> list[dict]:
             method="Flow.Launcher.ChangeQuery",
             parameters=["sf devices", True],
         ),
-        action_result(_l("Open Spotifast"), _l("Start or focus Spotifast"), ["__open__"]),
+        action_result(
+            _l("Open Spotifast"), _l("Start or focus Spotifast"), ["__open__"]
+        ),
     ]
 
 
@@ -95,7 +114,9 @@ def device_results(devices: list[Device]) -> list[dict]:
     for device in devices:
         mark = "* " if device.active else ""
         kind = f" ({device.kind})" if device.kind else ""
-        subtitle = _l("Active device") if device.active else _l("Transfer playback here")
+        subtitle = (
+            _l("Active device") if device.active else _l("Transfer playback here")
+        )
         results.append(
             action_result(
                 f"{mark}{device.name}{kind}",
@@ -133,7 +154,11 @@ def help_results(message: str = "") -> list[dict]:
 def error_result(message: str, can_open: bool = False) -> list[dict]:
     results = [_result(_l("Spotifast"), message)]
     if can_open:
-        results.append(action_result(_l("Open Spotifast"), _l("Start the Spotifast app"), ["__open__"]))
+        results.append(
+            action_result(
+                _l("Open Spotifast"), _l("Start the Spotifast app"), ["__open__"]
+            )
+        )
     return results
 
 
@@ -142,5 +167,7 @@ def context_results() -> list[dict]:
         action_result(_l("Like"), _l("Save or remove the current track"), ["like"]),
         action_result(_l("Next"), _l("Skip to the next track"), ["next"]),
         action_result(_l("Previous"), _l("Return to the previous track"), ["previous"]),
-        action_result(_l("Show Spotifast"), _l("Bring the Spotifast window forward"), ["show"]),
+        action_result(
+            _l("Show Spotifast"), _l("Bring the Spotifast window forward"), ["show"]
+        ),
     ]

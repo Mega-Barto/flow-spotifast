@@ -13,7 +13,11 @@ def test_documented_and_live_now_playing_samples():
     for sample in (documented, live):
         snapshot = parse_now_playing(sample)
         assert snapshot.title
-        assert snapshot.duration_ms > snapshot.position_ms or snapshot.duration_ms == 0 or snapshot.position_ms >= 0
+        assert (
+            snapshot.duration_ms > snapshot.position_ms
+            or snapshot.duration_ms == 0
+            or snapshot.position_ms >= 0
+        )
         assert snapshot.saved in {"yes", "no", "unknown", ""}
 
 
