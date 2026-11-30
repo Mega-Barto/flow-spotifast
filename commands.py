@@ -74,12 +74,13 @@ def hook_env_snippet(exec_file: str = PLUGIN_EXECUTE_FILENAME) -> str:
     """Hook lib folder path to python system environment variable path."""
 
     env_snippet = dedent(
-        f"""\
-    import os
+        """\
     import sys
+    from pathlib import Path
 
-    basedir = os.path.dirname(os.path.abspath(__file__))
-    sys.path.append(os.path.join(basedir, "{lib_path.name}"))
+    plugindir = Path(__file__).resolve().parent
+    paths = (".", "lib", "plugin")
+    sys.path = [str(plugindir / p) for p in paths] + sys.path
     """
     )
 
