@@ -13,7 +13,7 @@ Playback needs a running Spotifast session. When a command is confirmed and the 
    - **Release ZIP** (recommended before store listing):
 
      ```text
-     pm install https://github.com/Mega-Barto/flow-spotifast/releases/download/v0.1.0/Flow-Spotifast-0.1.0.zip
+     pm install https://github.com/Mega-Barto/flow-spotifast/releases/download/v0.1.1/Flow-Spotifast-0.1.1.zip
      ```
 
      Release archives include a `lib/` folder with Python dependencies; you do not run `pip` in the plugin directory.

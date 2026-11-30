@@ -22,7 +22,7 @@ LOCAL = os.getenv("local", "en_US")
 
 # the information of package
 __package_name__ = "Flow Spotifast"
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __short_description__ = "Control Spotifast from Flow Launcher"
 GITHUB_USERNAME = "Mega-Barto"
 
@@ -40,7 +40,7 @@ TRANSLATIONS_PATH = basedir / "plugin/translations"
 # plugin.json
 PLUGIN_ID = "bfe00c95-7f1d-4900-9f73-83a7cf6f20d6"
 ICON_PATH = "assets/favicon.ico"
-PLUGIN_AUTHOR = "Juan Alejandro Pérez Bermúdez"
+PLUGIN_AUTHOR = "MegaBarto"
 PLUGIN_ACTION_KEYWORD = "sf"
 PLUGIN_PROGRAM_LANG = "python"
 PLUGIN_EXECUTE_FILENAME = "main.py"
