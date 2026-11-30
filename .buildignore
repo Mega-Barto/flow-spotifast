@@ -5,6 +5,7 @@
 .history/*
 */__pycache__/*
 build/*
+publication/*
 tests/*
 .venv/*
 .pytest_cache/*
