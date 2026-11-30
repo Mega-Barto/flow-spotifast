@@ -1,248 +1,97 @@
-# Python Template for Flow Plugin
+# Flow Spotifast
 
-This is a framework template for developing Flow Launcher plugins in Python.
+Flow Spotifast is a Flow Launcher plugin that controls the [Spotifast](https://github.com/crmne/spotifast) desktop app through its official command-line interface. The action keyword is `sf`.
 
-It logically breaks the code down into components and also includes tools to
-generate plugin information, test locally, and to allow for langauge localisation.
+Playback needs a running Spotifast session. When a command is confirmed and the app is closed, the plugin can start `spotifast.exe` with no control verb (or with a Spotify link) and retry the command once. That behavior is on by default and can be turned off in settings.
 
-It is not mandatory to use this template,
-however doing so helps standardize Python plugins and may assist in debugging.
+## Install
 
-## :bookmark: Versions
-
-- [Flow](https://github.com/Flow-Launcher/Flow.Launcher.Plugin.PythonTemplate/tree/master)
-- [Wox](https://github.com/Flow-Launcher/Flow.Launcher.Plugin.PythonTemplate/tree/wox)
-
-## :pushpin: Requirements
-
-- [`flowlauncher`](https://github.com/Flow-Launcher/Flow.Launcher.JsonRPC.Python) Flow's jsonRPC API for Python. It's **NECESSARY** for plugin.
-- `python-dotenv` User's config package.
-
-## :file_folder: File Structure
-
-```
-.
-│  README.md
-│  LICENSE
-│  plugin.json
-│  .gitignore
-│  .env
-│  main.py
-│  test.py
-|  commands.py
-│  requirements.txt
-|  requirements-dev.txt
-|  babel.cfg
-│
-├─assets
-│      example.png
-│      favicon.ico
-│
-└─plugin  # main scripts
-        __init__.py
-        extensions.py
-        settings.py
-        templates.py
-        ui.py
-        utils.py
-        └──translations  # localization
-                ├─en_US
-                └─zh_CN
-```
-
-The following is some more detail on the important files.
-
-### :snake: Script File
-
-#### main.py
-
-The Python entry point to your plugin (depend on `plugin.json`).
-
-You **shouldn't** have to edit this file.
-
-#### test.py
-
-A file that calls the Flowlauncher query via `main.py` and displays
-the results on the command line so you can **debug**.
-
-This file is for developing and doesn't need to be packaged with the plugin.
-
-#### extensions.py
-
-There is a example to show how to use the **3rd package**.
-
-Currently used for `localization` and shouldn't need to be edited unless
-you change where the localization files are stored.
-
-#### settings.py
-
-Edit this file to add in information for your plugin that is used throughout the code.
-
-Also uses `dotenv` to load the `.env` file for localization.
-
-#### templates.py
-
-Comes with templates for the JSON RPC query result and action.
-
-Other templates can be added here as you need them.
-
-#### ui.py
-
-The interaction with the Flow Launcher JSON RPC happens here.
-
-The `query` function will have your main query logic.
-
-Most of your code and development will happen in this file and `utils.py`.
-
-#### utils.py
-
-`ui.py` should only hold the UI logic to keep the main thought simple.
-
-`utils.py` could finish other function.
-
-#### :computer: commands.py
-
-This template uses `click` to parse the command line arguments for
-the different functions that `commands.py` can perform.
-
-##### gen-plugin-info
-
-Using Example:
-
-```python
-python commands.py gen-plugin-info
-```
-
-We can use the `commands.py` to update `plugin.json` using
-the variables from the package itself.
-
-These are imported from `settings.py` in the **plugin** folder.
-
-##### :globe_with_meridians: Localization Commands
-
-The next few functions allow you to use localization to translate strings
-in your plugin to different languages.
-
-You are not required to cater for more than one language but
-Flow Launcher is used around the world and many users appreciate being able to
-use it in their own language.
-
-If you need help translating to a language, try posting a request on the [Discord](https://discord.gg/AvgAQgh).
-
-###### init
-
-Using Example:
-
-```python
-python commands.py init lang
-```
-
-Using `gettext` in your code you can integrate localization functionality.
-
-The [gettext documentation](https://docs.python.org/3/library/gettext.html#internationalizing-your-programs-and-modules)
-helps explain this but essentially you wrap any string with
-the default gettext tag (underscore and brackets) and
-the functions below will know to extract these out to be translated.
-
-For example:
-
-Regular string
-
-```python
-self.sendNormalMess(f"Error - {my_err_string}", "Check documentation for accepted units")
-```
-
-Adding `gettext` tags to be able to translate both strings
-
-```python
-self.sendNormalMess(_(f"Error - {my_err_string}"), _("Check documentation for accepted units"))
-```
-
-We can initialize a language (en, zh, es, etc.) using the init function.
-
-This uses `babel.cfg` to know where and which files to search for the `gettext` strings.
-
-This will add these strings to a special text file `messages.po` for each language
-in the **translations** folder.
-
-You can then edit this file to add in the specific string translations for that specific language.
-
-###### update
-
-Using Example:
-
-```python
-python commands.py update
-```
-
-When you update your code, use this function to update the localization strings.
-
-###### compile
-
-Using Example:
-
-```python
-python commands.py compile
-```
-
-Before shipping the plugin, we need to compile the `.po` file to a `.mo` file for
-each langauge with the compile function.
-
-### :package: Package File
-
-#### requirements.txt
-
-The Python package requirements for your plugin.
-
-Currently the user needs to manually install these
-once they have installed the plugin as Flow does no Python package management.
-
-The easiest way to do this is for the user to run.
-
-Using Example:
+1. Install [Spotifast](https://spotifast.rocks/download/#windows) and sign in.
+2. Install [Flow Launcher](https://www.flowlauncher.com/).
+3. Install this plugin from the Flow plugin store, or copy this repository into Flow's plugin directory so that `main.py` and `plugin.json` sit in the plugin root.
+4. In a terminal opened in the plugin folder, install Python dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-#### plugin.json
+Flow does not install Python packages for you.
 
-The file that Flow uses to incorporate your plugin to the plugin manifest list.
+## Commands
 
-See [commands.py](#computer-commandspy).
+Type `sf`, then press Enter on a result. Results are actions. The plugin does not change playback while you are still typing, so a query is not run twice by accident.
 
-### :wrench: Config File
+| Query | Action |
+| --- | --- |
+| `sf` | Now playing, when Spotifast is open, and playback actions |
+| `sf play` / `sf pause` / `sf next` / `sf prev` | Transport |
+| `sf now` | Current track |
+| `sf volume 40` | Set volume from 0 to 100 |
+| `sf volume up` / `sf volume down` | Change volume by the configured step |
+| `sf mute` | Mute |
+| `sf seek 15` / `sf seek -15` / `sf seek-to 90` | Seek |
+| `sf shuffle` / `sf shuffle on` | Toggle or set shuffle |
+| `sf repeat` / `sf repeat track` | Toggle or set `off`, `context`, or `track` |
+| `sf like` | Save or remove the current track |
+| `sf search Radiohead` | Play the best matching track |
+| `sf artist Radiohead` | Play the best matching artist |
+| `sf album OK Computer` | Play the best matching album |
+| `sf playlist Discover Weekly` | Play the best matching playlist |
+| `sf uri spotify:track:…` | Play a Spotify URI or `open.spotify.com` link |
+| `sf devices` | List devices and transfer playback |
+| `sf open` | Start Spotifast if it is closed |
 
-#### .env
+Spotifast's CLI does not return a list of search hits. Search commands play the best match through `play-search`.
 
-The user config file.
+The right-click menu on the current track offers like, next, previous, and show.
 
-You could change another name sound good for the **User**.
+## Settings
 
-Currently sets the language for the plugin.
+Open the plugin settings in Flow. They are defined in `SettingsTemplate.yaml`.
 
-The user will need to manually edit this once the plugin is installed to change the language.
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| Executable path | empty | Full path to `spotifast.exe`. Empty uses auto-detect. |
+| Command timeout | 5 seconds | Limit for one control command |
+| Volume step | 5 | Change used by volume up and down |
+| Now playing cache | 1500 ms | Reuse the last playback snapshot between queries |
+| Launch timeout | 15 seconds | How long to wait after starting Spotifast |
+| Launch poll interval | 500 ms | Delay between readiness checks |
+| Start when closed | on | Start the app and retry a confirmed command once |
+| Search playback | on | Allow search, artist, album, and playlist commands |
 
-If you have localized the plugin,please see [commands.py](#computer-commandspy).
+Auto-detect checks `PATH`, then common Windows folders. The current installer is found at `%LOCALAPPDATA%\Programs\Fastpotify\spotifast.exe`. Older or portable copies may live under a `Spotifast` folder in `%LOCALAPPDATA%` or Program Files. If none of those match, set the executable path yourself.
 
-#### babel.cfg
+## Troubleshooting
 
-Babel config file showing where to look for strings that can be translated.
+| What you see | What to do |
+| --- | --- |
+| Spotifast was not found | Set the full path to `spotifast.exe` in settings. |
+| Spotifast is not running | Confirm **Start when closed**, or run `sf open`. Control verbs cannot start the app by themselves. |
+| Started but was not ready | Spotifast is still signing in or the launch timeout is too short. Raise the launch timeout. |
+| No devices yet | `devices` refreshes the list and can be empty the first time. Run `sf devices` again. |
+| Like status unknown | Spotifast is still loading the saved state. It shows `yes`, `no`, or `unknown`. |
+| Search does nothing useful | Search plays one best match. It does not list every hit. |
+| Flow reports a Python error on load | Run `pip install -r requirements.txt` in the plugin directory. |
 
-### :globe_with_meridians: Localization
+A command that Spotifast rejects is shown as the text Spotifast wrote to standard error. The plugin does not use the Spotify Web API.
 
-These are your localization folders for each langauge your plugin supports.
+## Development
 
-`plugin\translations\[LANGUAGE]\LC_MESSAGES`
+Requirements: Python 3.9+, [uv](https://docs.astral.sh/uv/).
 
-The template comes with English (US) and Chinese but
-you can add as many as you would like to support.
+```powershell
+uv sync
+uv run pytest
+python test.py "now"
+```
 
-The `po` and the `mo` files are described above.
+`python test.py` prints the JSON result list for a query. It talks to a real Spotifast only when the query reads playback or devices (`now`, an empty query, or `devices`). Commands such as `play` only build the Flow action.
 
-## :runner: ToDos
+Unit tests mock the process calls. They do not claim that the installed Spotifast app was exercised. Before changing parsers, compare `spotifast now-playing --raw` and `spotifast devices --raw` with `tests/fixtures/`.
 
-- [x] auto commands
-- [x] local language
-- [ ] inputs parser, for multiple inputs
-- [ ] setting ui for Flow
+## Release
+
+Push a version tag such as `v0.1.0`. The release workflow runs the unit tests, compiles translations, regenerates `plugin.json`, and uploads `Flow-Spotifast-<version>.zip`.
+
+The zip root contains `main.py`, `plugin.json`, and `SettingsTemplate.yaml`, which is the layout Flow expects.

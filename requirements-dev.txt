@@ -1,0 +1,4 @@
+click
+babel
+python-dotenv
+pytest

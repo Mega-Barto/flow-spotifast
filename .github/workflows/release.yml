@@ -11,17 +11,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.11"
 
       - name: Set up Environment
         run: |
           python -m pip install --upgrade pip
           python commands.py setup-env
+
+      - name: Run unit tests
+        run: python -m pytest
 
       - name: Install Dependencies to Local
         run: python commands.py setup-env-to-lib

@@ -1,0 +1,52 @@
+body:
+  - type: textBlock
+    attributes:
+      description: Control the Spotifast desktop app. Choose a result and press Enter to run it. Search plays the best match only, because Spotifast does not return a list of search hits.
+  - type: input
+    attributes:
+      name: spotifastExecutablePath
+      label: Spotifast executable
+      description: Full path to spotifast.exe. Leave empty to auto-detect. The plugin does not assume the executable is on PATH.
+      defaultValue: ""
+  - type: input
+    attributes:
+      name: commandTimeoutSeconds
+      label: Command timeout (seconds)
+      description: Maximum time to wait for one Spotifast control command.
+      defaultValue: "5"
+  - type: input
+    attributes:
+      name: volumeStepPercent
+      label: Volume step
+      description: Percent added or removed by volume up and volume down.
+      defaultValue: "5"
+  - type: input
+    attributes:
+      name: nowPlayingCacheMs
+      label: Now playing cache (ms)
+      description: How long playback information is reused between queries.
+      defaultValue: "1500"
+  - type: input
+    attributes:
+      name: launchReadinessTimeoutSeconds
+      label: Launch timeout (seconds)
+      description: How long to wait after starting Spotifast before retrying the command.
+      defaultValue: "15"
+  - type: input
+    attributes:
+      name: launchPollIntervalMs
+      label: Launch poll interval (ms)
+      description: Delay between checks while Spotifast is starting.
+      defaultValue: "500"
+  - type: checkbox
+    attributes:
+      name: autoStartWhenNotRunning
+      label: Start Spotifast when it is closed
+      description: If a command is confirmed and Spotifast is not running, start the app and retry once.
+      defaultValue: true
+  - type: checkbox
+    attributes:
+      name: playSearchEnabled
+      label: Enable search playback
+      description: Allow sf search, artist, album, and playlist to play the best match.
+      defaultValue: true
