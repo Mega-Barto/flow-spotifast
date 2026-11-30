@@ -8,14 +8,17 @@ Playback needs a running Spotifast session. When a command is confirmed and the 
 
 1. Install [Spotifast](https://spotifast.rocks/download/#windows) and sign in.
 2. Install [Flow Launcher](https://www.flowlauncher.com/).
-3. Install this plugin from the Flow plugin store, or copy this repository into Flow's plugin directory so that `main.py` and `plugin.json` sit in the plugin root.
-4. In a terminal opened in the plugin folder, install Python dependencies:
+3. Install this plugin:
+   - **Plugin store** (after publication): search for *Flow Spotifast* in Flow's plugin manager, or
+   - **Release ZIP** (recommended before store listing):
 
-```powershell
-pip install -r requirements.txt
-```
+     ```text
+     pm install https://github.com/Mega-Barto/flow-spotifast/releases/download/v0.1.0/Flow-Spotifast-0.1.0.zip
+     ```
 
-Flow does not install Python packages for you.
+     Release archives include a `lib/` folder with Python dependencies; you do not run `pip` in the plugin directory.
+
+   - **Git checkout (development only)**: clone the repo and run `uv sync` or `pip install -r requirements.txt` in the project root.
 
 ## Commands
 
@@ -72,7 +75,7 @@ Auto-detect checks `PATH`, then common Windows folders. The current installer is
 | No devices yet | `devices` refreshes the list and can be empty the first time. Run `sf devices` again. |
 | Like status unknown | Spotifast is still loading the saved state. It shows `yes`, `no`, or `unknown`. |
 | Search does nothing useful | Search plays one best match. It does not list every hit. |
-| Flow reports a Python error on load | Run `pip install -r requirements.txt` in the plugin directory. |
+| Flow reports a Python error on load | Reinstall from the latest [GitHub release ZIP](https://github.com/Mega-Barto/flow-spotifast/releases) (`pm install <UrlDownload>`). For a git clone, run `pip install -r requirements.txt` in the project root. |
 
 A command that Spotifast rejects is shown as the text Spotifast wrote to standard error. The plugin does not use the Spotify Web API.
 
@@ -92,6 +95,9 @@ Unit tests mock the process calls. They do not claim that the installed Spotifas
 
 ## Release
 
-Push a version tag such as `v0.1.0`. The release workflow runs the unit tests, compiles translations, regenerates `plugin.json`, and uploads `Flow-Spotifast-<version>.zip`.
+1. Bump `__version__` in `plugin/settings.py`.
+2. Push to `main`, then tag and push: `git tag v0.1.0` and `git push origin v0.1.0` (the tag must match the version).
 
-The zip root contains `main.py`, `plugin.json`, and `SettingsTemplate.yaml`, which is the layout Flow expects.
+The [Build and Publish](.github/workflows/release.yml) workflow runs unit tests, vendors dependencies into `lib/`, compiles translations, regenerates `plugin.json`, and uploads `Flow-Spotifast-<version>.zip` to GitHub Releases.
+
+Store submission steps (manifest PR, policy checklist) live in [publication/PUBLICATION.md](publication/PUBLICATION.md).
