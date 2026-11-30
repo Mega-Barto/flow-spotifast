@@ -46,7 +46,7 @@ PLUGIN_PROGRAM_LANG = "python"
 PLUGIN_EXECUTE_FILENAME = "main.py"
 PLUGIN_ZIP_NAME = f"Flow-Spotifast-{__version__}.zip"
 PLUGIN_URL = f"https://github.com/{GITHUB_USERNAME}/flow-spotifast"
-PLUGIN_URL_SOURCE_CODE = PLUGIN_URL
+PLUGIN_URL_SOURCE_CODE = f"{PLUGIN_URL}/tree/main"
 PLUGIN_URL_DOWNLOAD = (
-    f"{PLUGIN_URL_SOURCE_CODE}/releases/download/v{__version__}/{PLUGIN_ZIP_NAME}"
+    f"{PLUGIN_URL}/releases/download/v{__version__}/{PLUGIN_ZIP_NAME}"
 )
