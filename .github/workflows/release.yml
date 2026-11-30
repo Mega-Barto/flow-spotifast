@@ -25,7 +25,7 @@ jobs:
       - name: Verify tag matches plugin version
         run: |
           TAG="${{ github.ref_name }}"
-          VERSION=$(python -c "from plugin.settings import __version__; print(__version__)")
+          VERSION=$(python -c "import ast, pathlib; tree = ast.parse(pathlib.Path('plugin/settings.py').read_text(encoding='utf-8')); print(next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign) for target in node.targets if isinstance(target, ast.Name) and target.id == '__version__'))")
           if [ "$TAG" != "v${VERSION}" ]; then
             echo "Git tag ${TAG} must match plugin.settings.__version__ (${VERSION}), expected v${VERSION}."
             exit 1
